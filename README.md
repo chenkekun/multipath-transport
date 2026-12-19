@@ -4,6 +4,11 @@
 
 No servers, no network, no npm install — just `node --test` on pure functions with injectable inputs. 96 assertions across three modules.
 
+[![verify](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml)
+![node](https://img.shields.io/badge/node-18%2B-green)
+![deps](https://img.shields.io/badge/dependencies-zero-green)
+![license](https://img.shields.io/badge/license-MIT-blue)
+
 **English** | [简体中文](README.zh-CN.md)
 
 ```bash
