@@ -56,3 +56,5 @@ All functions take injectable inputs (`ifaces`, `machineId`, `now`, `send`, …)
 ## License
 
 MIT
+
+[![last commit](https://img.shields.io/github/last-commit/chenkekun/multipath-transport?style=flat-square)](https://github.com/chenkekun/multipath-transport/commits/main)
