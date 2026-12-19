@@ -2,21 +2,29 @@
 
 **Zero-dependency Node.js building blocks for multi-device clusters: stable device fingerprints, WAN liveness probing, and multipath fragment transport.**
 
-Zero external dependencies — pure functions with injectable inputs, verified by `node --test`. 96 assertions across three modules.
-
 [![verify](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml)
 ![node](https://img.shields.io/badge/node-18%2B-green)
 ![deps](https://img.shields.io/badge/dependencies-zero-green)
-![license](https://img.shields.io/badge/license-MIT-blue)
+![license](https://img.shields.io/badge/license-Research-blue)
 [![status](https://img.shields.io/badge/status-CI%20passing-2ea44f)](docs/status.md)
 
 **English** | [简体中文](README.zh-CN.md)
+
+Zero external dependencies — pure functions with injectable inputs, verified by `node --test`. 96 assertions across three modules.
 
 ```bash
 node fingerprint.test.mjs   # 33 assertions
 node multipath.test.mjs     # 35 assertions
 node wan-probe.test.mjs     # 28 assertions
 ```
+
+## Highlights
+
+- **Stable identity** — fingerprints are derived from tiered hardware anchors and persisted once; restarts, NIC hot-plug and subnet changes keep the same identity.
+- **WAN-aware liveness** — probing a public address refreshes online state without conflating reachability with presence.
+- **Speed-weighted multipath** — fragments are allocated by measured link speed; slow links keep a share of the payload instead of being dropped.
+- **Fault-tolerant reassembly** — per-fragment retry, out-of-order arrival, dedup, and orphan reassignment when a link dies.
+- **Testable by construction** — every function accepts injected inputs, so the full suite runs in memory.
 
 ## Modules
 
@@ -59,8 +67,34 @@ A slow link is **not** dropped — it gets fewer fragments.
 
 All functions take injectable inputs (`ifaces`, `machineId`, `now`, `send`, …) so tests run in-memory without touching the host or the network. Constants (fragment threshold/size/timeout, TTLs, EWMA alpha) are exported and documented at the top of each module.
 
+## Quick start
+
+```js
+import { makeLink, sendMultipath } from './multipath.mjs';
+
+const links = [
+  makeLink({ name: 'lan',  kind: 'lan',  send: (f) => sendLan(f) }),
+  makeLink({ name: 'wan',  kind: 'wan',  send: (f) => sendWan(f) }),
+];
+const result = await sendMultipath({ payload: buffer, links });
+```
+
+## Status
+
+Self-contained building blocks. Each module is independently testable and intended to be wired into a host application's transport layer.
+
+## Citation
+
+```bibtex
+@software{chen2026multipath,
+  author  = {Chen, Kekun},
+  title   = {multipath-transport: Device Fingerprints, WAN Probing and Multipath Fragment Transport},
+  year    = {2026},
+  version = {0.4.0},
+  url     = {https://github.com/chenkekun/multipath-transport}
+}
+```
+
 ## License
 
-MIT
-
-[![last commit](https://img.shields.io/github/last-commit/chenkekun/multipath-transport?style=flat-square)](https://github.com/chenkekun/multipath-transport/commits/main)
+Released under the Chen Kekun Research License — free for research, evaluation and learning; commercial use and redistribution require permission. See [LICENSE](LICENSE).
