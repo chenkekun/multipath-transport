@@ -19,7 +19,7 @@ All notable changes to `multipath-transport` are documented here. The format fol
 
 ### Fixed
 
-- Small messages now bypass fragmentation and take the fastest link.
+- Small messages bypass fragmentation and take the fastest link.
 
 ## [0.2.0] - 2026-09-10
 
