@@ -2,6 +2,14 @@
 
 **面向多设备集群的零依赖 Node.js 基础构件：稳定设备指纹、公网探活、按速度加权配比的多路分片传输。**
 
+[![verify](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml)
+![node](https://img.shields.io/badge/node-18%2B-green)
+![deps](https://img.shields.io/badge/dependencies-zero-green)
+![license](https://img.shields.io/badge/license-Research-blue)
+[![status](https://img.shields.io/badge/status-CI%20passing-2ea44f)](docs/status.md)
+
+[English](README.md) | **简体中文**
+
 零外部依赖——纯函数、输入全部可注入，用 `node --test` 验证。三个模块共 96 项断言。
 
 ```bash
@@ -10,12 +18,13 @@ node multipath.test.mjs     # 35 项断言
 node wan-probe.test.mjs     # 28 项断言
 ```
 
-[![verify](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml)
-![node](https://img.shields.io/badge/node-18%2B-green)
-![deps](https://img.shields.io/badge/dependencies-zero-green)
-![license](https://img.shields.io/badge/license-MIT-blue)
+## 亮点
 
-[English](README.md) | **简体中文**
+- **稳定身份**——指纹从分层的硬件锚点推导并一次性落盘；重启、网卡热插拔、换网段都保持同一身份。
+- **公网感知的存活判断**——探测公网地址可刷新在线状态，同时不会把可达性与存在性混为一谈。
+- **按速度加权的多路传输**——分片按实测链路速度分配；慢链路保留一份负载而不是被丢弃。
+- **容错重组**——按分片重试、乱序到达、去重，以及链路断开时的孤儿分片接管。
+- **天然可测**——每个函数都接受注入输入，整套测试在内存中运行。
 
 ## 模块
 
@@ -58,6 +67,34 @@ node wan-probe.test.mjs     # 28 项断言
 
 所有函数都接受可注入的输入（`ifaces`、`machineId`、`now`、`send` 等），因此测试在内存中运行，不碰宿主机也不打网络。常量（分片阈值/大小/超时、TTL、EWMA alpha）在各模块顶部导出并注释说明。
 
+## 快速开始
+
+```js
+import { makeLink, sendMultipath } from './multipath.mjs';
+
+const links = [
+  makeLink({ name: 'lan', kind: 'lan', send: (buf, meta) => sendLan(buf, meta) }),
+  makeLink({ name: 'wan', kind: 'wan', send: (buf, meta) => sendWan(buf, meta) }),
+];
+const result = await sendMultipath({ payload: buffer, links });
+```
+
+## 状态
+
+自包含的基础构件。每个模块都可独立测试，面向宿主应用的传输层接入。
+
+## 引用
+
+```bibtex
+@software{chen2026multipath,
+  author  = {Chen, Kekun},
+  title   = {multipath-transport: Device Fingerprints, WAN Probing and Multipath Fragment Transport},
+  year    = {2026},
+  version = {0.4.0},
+  url     = {https://github.com/chenkekun/multipath-transport}
+}
+```
+
 ## 许可证
 
-MIT
+采用 Chen Kekun 研究许可——可自由用于研究、评估与学习；商业使用与再分发需获得许可。详见 [LICENSE](LICENSE)。
