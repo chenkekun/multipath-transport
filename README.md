@@ -1,5 +1,7 @@
 # multipath-transport
 
+> **Research preview.** This repository documents ideas and reference mechanisms for study and review. It is not a drop-in library: integration code, datasets, trained weights and deployment tooling are out of scope. See [NOTICE.md](NOTICE.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
 **Zero-dependency Node.js building blocks for multi-device clusters: stable device fingerprints, WAN liveness probing, and multipath fragment transport.**
 
 No servers, no network, no npm install — just `node --test` on pure functions with injectable inputs. 96 assertions across three modules.
