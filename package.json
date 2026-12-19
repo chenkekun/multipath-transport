@@ -5,7 +5,8 @@
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "test": "node fingerprint.test.mjs && node multipath.test.mjs && node wan-probe.test.mjs"
+    "test": "node verify_all.mjs",
+    "verify": "node verify_all.mjs"
   },
   "engines": {
     "node": ">=18"

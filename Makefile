@@ -3,13 +3,13 @@
 help:
 	@echo "Targets:"
 	@echo "  verify  run the full verification suite"
-	@echo "  test    run the test suite"
+	@echo "  test    alias for verify"
 	@echo "  clean   remove local caches"
 
 test: verify
 
 verify:
-	node fingerprint.test.mjs && node multipath.test.mjs && node wan-probe.test.mjs
+	node verify_all.mjs
 
 clean:
-	@rm -rf __pycache__ */__pycache__ .pytest_cache
+	@rm -rf node_modules

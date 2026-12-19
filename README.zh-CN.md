@@ -13,9 +13,8 @@
 零外部依赖——纯函数、输入全部可注入，用 `node --test` 验证。三个模块共 96 项断言。
 
 ```bash
-node fingerprint.test.mjs   # 33 项断言
-node multipath.test.mjs     # 35 项断言
-node wan-probe.test.mjs     # 28 项断言
+node verify_all.mjs
+# ... 3/3 passed
 ```
 
 ## 亮点
@@ -26,9 +25,9 @@ node wan-probe.test.mjs     # 28 项断言
 - **容错重组**——按分片重试、乱序到达、去重，以及链路断开时的孤儿分片接管。
 - **天然可测**——每个函数都接受注入输入，整套测试在内存中运行。
 
-## 模块
+## 演示
 
-### `fingerprint.mjs` —— 稳定设备身份
+### 设备指纹 —— `demos/demo_fingerprint.mjs`
 
 节点的身份不应该是一个启动参数。本模块从硬件锚点推导指纹，按可靠度分层：
 
@@ -44,7 +43,7 @@ node wan-probe.test.mjs     # 28 项断言
 - 虚拟接口（docker/veth/bridge/tun 等）会被分类剔除。
 - `dedupeByFingerprint` / `reconcileDevices` 合并幽灵记录：同一硬件以多个 node id 出现时收敛为一条，同时考虑存活 TTL、子网与公网地址。
 
-### `wan-probe.mjs` —— 通过公网地址探活
+### 公网探活 —— `demos/demo_wan-probe.mjs`
 
 两个节点处于不同局域网时，UDP 广播心跳和直连 HTTP 都不通。本模块定期 `GET <wanUrl>/state`：
 
@@ -53,7 +52,7 @@ node wan-probe.test.mjs     # 28 项断言
 - 只读：只发 GET；出错时保留旧值，不编造数据；
 - 辅助函数：不可路由的局域网地址判断、带 TTL 的在线判定、首选链路选择。
 
-### `multipath.mjs` —— 按实测速度跨链路分片
+### 多路分片 —— `demos/demo_multipath.mjs`
 
 慢链路**不**丢弃——只是分得更少。
 
@@ -69,14 +68,8 @@ node wan-probe.test.mjs     # 28 项断言
 
 ## 快速开始
 
-```js
-import { makeLink, sendMultipath } from './multipath.mjs';
-
-const links = [
-  makeLink({ name: 'lan', kind: 'lan', send: (buf, meta) => sendLan(buf, meta) }),
-  makeLink({ name: 'wan', kind: 'wan', send: (buf, meta) => sendWan(buf, meta) }),
-];
-const result = await sendMultipath({ payload: buffer, links });
+```bash
+node demos/demo_multipath.mjs
 ```
 
 ## 状态

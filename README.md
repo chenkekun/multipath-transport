@@ -13,9 +13,8 @@
 Zero external dependencies — pure functions with injectable inputs, verified by `node --test`. 96 assertions across three modules.
 
 ```bash
-node fingerprint.test.mjs   # 33 assertions
-node multipath.test.mjs     # 35 assertions
-node wan-probe.test.mjs     # 28 assertions
+node verify_all.mjs
+# ... 3/3 passed
 ```
 
 ## Highlights
@@ -26,9 +25,9 @@ node wan-probe.test.mjs     # 28 assertions
 - **Fault-tolerant reassembly** — per-fragment retry, out-of-order arrival, dedup, and orphan reassignment when a link dies.
 - **Testable by construction** — every function accepts injected inputs, so the full suite runs in memory.
 
-## Modules
+## Demos
 
-### `fingerprint.mjs` — stable device identity
+### Device fingerprints — `demos/demo_fingerprint.mjs`
 
 A node's identity should not be its startup argument. This module derives a fingerprint from hardware anchors, tiered by reliability:
 
@@ -44,7 +43,7 @@ A node's identity should not be its startup argument. This module derives a fing
 - Virtual interfaces (docker/veth/bridge/tun…) are classified out.
 - `dedupeByFingerprint` / `reconcileDevices` merge ghost records: same hardware appearing under multiple node ids collapses to one, with liveness TTL, subnet and WAN-address awareness.
 
-### `wan-probe.mjs` — liveness over a public address
+### WAN liveness — `demos/demo_wan-probe.mjs`
 
 When two nodes sit on different LANs, UDP broadcast heartbeats and direct HTTP both fail. This module periodically `GET <wanUrl>/state`:
 
@@ -53,7 +52,7 @@ When two nodes sit on different LANs, UDP broadcast heartbeats and direct HTTP b
 - read-only: GET only; on error, keep old values rather than inventing data;
 - helpers for unroutable LAN addresses, online status with TTL, and preferred link selection.
 
-### `multipath.mjs` — fragment across links by measured speed
+### Multipath transport — `demos/demo_multipath.mjs`
 
 A slow link is **not** dropped — it gets fewer fragments.
 
@@ -69,14 +68,8 @@ All functions take injectable inputs (`ifaces`, `machineId`, `now`, `send`, …)
 
 ## Quick start
 
-```js
-import { makeLink, sendMultipath } from './multipath.mjs';
-
-const links = [
-  makeLink({ name: 'lan',  kind: 'lan',  send: (f) => sendLan(f) }),
-  makeLink({ name: 'wan',  kind: 'wan',  send: (f) => sendWan(f) }),
-];
-const result = await sendMultipath({ payload: buffer, links });
+```bash
+node demos/demo_multipath.mjs
 ```
 
 ## Status

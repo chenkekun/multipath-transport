@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - run: node fingerprint.test.mjs && node multipath.test.mjs && node wan-probe.test.mjs
+      - run: node verify_all.mjs
       - name: Update status file
         run: |
           mkdir -p docs

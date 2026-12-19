@@ -11,6 +11,4 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-      - run: node fingerprint.test.mjs
-      - run: node multipath.test.mjs
-      - run: node wan-probe.test.mjs
+      - run: node verify_all.mjs
