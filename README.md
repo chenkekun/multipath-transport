@@ -4,6 +4,8 @@
 
 No servers, no network, no npm install — just `node --test` on pure functions with injectable inputs. 96 assertions across three modules.
 
+**English** | [简体中文](README.zh-CN.md)
+
 ```bash
 node fingerprint.test.mjs   # 33 assertions
 node multipath.test.mjs     # 35 assertions
