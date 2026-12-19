@@ -2,9 +2,9 @@
 
 ## Modules
 
-- `fingerprint.mjs` — derives a stable device identity from hardware anchors, persisted once and authoritative thereafter.
-- `wan-probe.mjs` — periodically reads a peer's state endpoint over a public address without treating a failed probe as proof of absence.
-- `multipath.mjs` — splits payloads into fragments, allocates them across links by measured speed, and reassembles them on the receiver.
+- `demos/demo_fingerprint.mjs` — derives a stable device identity from hardware anchors, persisted once and authoritative thereafter.
+- `demos/demo_wan-probe.mjs` — periodically reads a peer's state endpoint over a public address without treating a failed probe as proof of absence.
+- `demos/demo_multipath.mjs` — splits payloads into fragments, allocates them across links by measured speed, and reassembles them on the receiver.
 
 ## Testing strategy
 
