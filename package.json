@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "description": "Zero-dependency Node.js building blocks for multi-device clusters",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "node fingerprint.test.mjs && node multipath.test.mjs && node wan-probe.test.mjs"
   },
