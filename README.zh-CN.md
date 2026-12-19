@@ -1,10 +1,8 @@
 # multipath-transport
 
-> **研究预览。** 本仓库用于记录与复现研究思路与参考机制，供学习与评审使用。它不是可直接接入的库：集成代码、数据集、训练权重与部署工具均不在范围内。详见 [NOTICE.md](NOTICE.md) 与 [docs/LIMITATIONS.md](docs/LIMITATIONS.md)。
-
 **面向多设备集群的零依赖 Node.js 基础构件：稳定设备指纹、公网探活、按速度加权配比的多路分片传输。**
 
-无需服务器、无需联网、无需 `npm install`——只有 `node --test` 跑纯函数，输入全部可注入。三个模块共 96 项断言。
+零外部依赖——纯函数、输入全部可注入，用 `node --test` 验证。三个模块共 96 项断言。
 
 ```bash
 node fingerprint.test.mjs   # 33 项断言
