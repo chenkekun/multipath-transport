@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "multipath-transport"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Kekun
+repository-code: "https://github.com/chenkekun/multipath-transport"
+license: MIT
+version: 0.4.0
+date-released: 2026-12-05
+abstract: "Zero-dependency Node.js building blocks for multi-device clusters: stable device fingerprints, WAN liveness probing, multipath fragment transport."
+keywords:
+  - networking
+  - multipath
+  - fragment-transport
+  - device-identity
+  - nodejs
