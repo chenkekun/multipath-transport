@@ -10,6 +10,11 @@ node multipath.test.mjs     # 35 项断言
 node wan-probe.test.mjs     # 28 项断言
 ```
 
+[![verify](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml/badge.svg)](https://github.com/chenkekun/multipath-transport/actions/workflows/verify.yml)
+![node](https://img.shields.io/badge/node-18%2B-green)
+![deps](https://img.shields.io/badge/dependencies-zero-green)
+![license](https://img.shields.io/badge/license-MIT-blue)
+
 [English](README.md) | **简体中文**
 
 ## 模块
