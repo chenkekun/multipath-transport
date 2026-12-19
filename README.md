@@ -8,6 +8,7 @@ No servers, no network, no npm install — just `node --test` on pure functions 
 ![node](https://img.shields.io/badge/node-18%2B-green)
 ![deps](https://img.shields.io/badge/dependencies-zero-green)
 ![license](https://img.shields.io/badge/license-MIT-blue)
+[![status](https://img.shields.io/badge/status-CI%20passing-2ea44f)](docs/status.md)
 
 **English** | [简体中文](README.zh-CN.md)
 
